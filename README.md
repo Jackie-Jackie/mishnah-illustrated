@@ -2,7 +2,7 @@
 
 # ספריית המשנה המאוירת · מהדורת אטלס לקריאה ולהדפסה
 
-אתר חי (מותאם לנייד ול־PDF): [https://jackie-jackie.github.io/mishnah-illustrated/](https://jackie-jackie.github.io/mishnah-illustrated/)
+אתר חי (מותאם לנייד ול־PDF): [https://mishnah-illustrated.pages.dev/](https://mishnah-illustrated.pages.dev/)
 
 אוסף של חמש מסכתות במשנה המעוצבות כספרי לימוד מאוירים בסגנון אטלס בוטני והיסטורי, מותאמות הן לקריאה נוחה מהנייד והן להדפסה מדויקת בעמודי A4 ו־PDF, תוך נאמנות מלאה 1:1 לנוסח המשנה (מהדורת קהתי תשע״ו) ולפירוש רבי עובדיה מברטנורא המלא (תורת אמת וילנא).
 
@@ -25,7 +25,7 @@ node scripts/build-site.mjs
 # הרצת שרת מקומי לספרייה כולה (http://localhost:5180/)
 node mishnah-library/server.mjs
 
-# פריסה מעודכנת ל-GitHub Pages (ענף gh-pages)
+# פריסה מעודכנת (מעדכן את ענף gh-pages ומפעיל פריסה אוטומטית ב-Cloudflare Pages)
 node scripts/deploy-gh-pages.mjs
 ```
 
