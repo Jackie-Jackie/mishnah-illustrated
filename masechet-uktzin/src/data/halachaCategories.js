@@ -1,0 +1,38 @@
+export const HALACHA_CATEGORIES = {
+  ochel: {
+    id: 'ochel',
+    label: 'אֹכֶל',
+    plainLabel: 'אוכל',
+    subtitle: 'עיקר המאכל',
+    color: '#2D6544',
+    bg: '#EDF5F0',
+    border: '#BDD9C7',
+  },
+  shomer: {
+    id: 'shomer',
+    label: 'שׁוֹמֵר',
+    plainLabel: 'שומר',
+    subtitle: 'מגן ושומר על הפרי',
+    color: '#224F84',
+    bg: '#EDF3FA',
+    border: '#BCD0E8',
+  },
+  yad: {
+    id: 'yad',
+    label: 'יָד וְלֹא שׁוֹמֵר',
+    plainLabel: 'יד ולא שומר',
+    subtitle: 'משמש לאחיזה בלבד',
+    color: '#A85A17',
+    bg: '#FCF3E8',
+    border: '#E8CAA7',
+  },
+  neither: {
+    id: 'neither',
+    label: 'לֹא שׁוֹמֵר וְלֹא יָד',
+    plainLabel: 'לא שומר ולא יד',
+    subtitle: 'אינו חיבור כלל',
+    color: '#5A626D',
+    bg: '#F3F4F6',
+    border: '#D2D7DE',
+  },
+};

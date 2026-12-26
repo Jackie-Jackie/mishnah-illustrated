@@ -1,0 +1,38 @@
+export const HALACHA_CATEGORIES = {
+  'mevi-kore': {
+    id: 'mevi-kore',
+    label: 'מביא וקורא',
+    plainLabel: 'מביא וקורא',
+    subtitle: 'חייב בהבאת ביכורים ובקריאת מקרא ביכורים',
+    color: '#2D6544',
+    bg: '#EDF5F0',
+    border: '#BDD9C7',
+  },
+  'mevi-lo-kore': {
+    id: 'mevi-lo-kore',
+    label: 'מביא ואינו קורא',
+    plainLabel: 'מביא ואינו קורא',
+    subtitle: 'מביא למקדש אך אינו קורא ״ארמי אובד אבי״',
+    color: '#224F84',
+    bg: '#EDF3FA',
+    border: '#BCD0E8',
+  },
+  mikdash: {
+    id: 'mikdash',
+    label: 'שבעת המינים ותהלוכת המקדש',
+    plainLabel: 'שבעת המינים ותהלוכת המקדש',
+    subtitle: 'הפרשה, קשירת הגמי, עיטור, תנופה ושירה',
+    color: '#A85A17',
+    bg: '#FCF3E8',
+    border: '#E8CAA7',
+  },
+  'lo-mevi': {
+    id: 'lo-mevi',
+    label: 'אינו מביא והשוואות',
+    plainLabel: 'אינו מביא והשוואות',
+    subtitle: 'אינו מביא, השוואה לתרומה ומעשר והלכות נלוות',
+    color: '#5A626D',
+    bg: '#F3F4F6',
+    border: '#D2D7DE',
+  },
+};

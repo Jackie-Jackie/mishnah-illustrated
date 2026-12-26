@@ -1,0 +1,38 @@
+export const HALACHA_CATEGORIES = {
+  tahor: {
+    id: 'tahor',
+    label: 'טהור / אינו חיבור',
+    plainLabel: 'טהור / אינו חיבור',
+    subtitle: 'חולין ומעשר או חלק נפרד שאינו נפסל',
+    color: '#2D6544',
+    bg: '#EDF5F0',
+    border: '#BDD9C7',
+  },
+  pasul: {
+    id: 'pasul',
+    label: 'פוסל תרומה / חיבור',
+    plainLabel: 'פוסל תרומה / חיבור',
+    subtitle: 'מגע טבול יום פוסל התרומה והמחובר לה',
+    color: '#224F84',
+    bg: '#EDF3FA',
+    border: '#BCD0E8',
+  },
+  mashkeh: {
+    id: 'mashkeh',
+    label: 'משקה / קיפה / שומר ויד',
+    plainLabel: 'משקה / קיפה / שומר ויד',
+    subtitle: 'שמן צף, רוטב, מקפה, ביצה וידות האוכלים',
+    color: '#A85A17',
+    bg: '#FCF3E8',
+    border: '#E8CAA7',
+  },
+  machloket: {
+    id: 'machloket',
+    label: 'מחלוקת תנאים / בטל',
+    plainLabel: 'מחלוקת תנאים / בטל',
+    subtitle: 'פלוגתת התנאים או ביטול באחד ומאה',
+    color: '#5A626D',
+    bg: '#F3F4F6',
+    border: '#D2D7DE',
+  },
+};

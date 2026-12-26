@@ -1,0 +1,127 @@
+import canonical from '../canonical/p3-m1.json' with { type: 'json' };
+
+export const MISHNAH_P3_M1 = {
+  id: '3-1',
+  tractate: 'מסכת ביכורים',
+  chapterNum: 'פרק ג׳',
+  mishnahNum: 'משנה א׳',
+  title: 'כיצד מפרישין את הביכורים בשדה וקשירת הגמי',
+  sourcesColophon: 'נוסח המשנה: מהדורת קהתי (תשע״ו) · פירוש הרע״ב: תורת אמת (וילנא)',
+  mishnahText: canonical.mishnahText,
+  compactSheet1: true,
+  overviewPlate: {
+    badge: 'איור למשנה',
+    layout: 'top-bottom',
+    caption: 'שלושה ענפים מחוברים לעץ בסדר הבשלתם בטבע (תאנה, אשכול ענבים ורימון), קשורים בסיב גמי טבעי לסימן',
+    note: 'ההפרשה חלה במחובר לקרקע; לדברי הרע״ב והירושלמי (ד״ה 1) מועילה ההפרשה אף בבוסר ובפגין ירוקים.',
+    image: './illustrations/p3-m1-gemi-branches.jpg',
+    viewBox: '0 0 1000 750',
+    labels: [
+      {
+        category: 'mevi-kore',
+        text: '1. תאנה שביכרה (ראשונה)',
+        fontSize: 17,
+        width: 240,
+        height: 38,
+        target: { x: 825, y: 248 },
+        pos: { x: 815, y: 102 },
+      },
+      {
+        category: 'mevi-kore',
+        text: '2. אשכול שביכר (שני)',
+        fontSize: 17,
+        width: 230,
+        height: 38,
+        target: { x: 525, y: 248 },
+        pos: { x: 500, y: 102 },
+      },
+      {
+        category: 'mevi-kore',
+        text: '3. רימון שביכר (אחרון)',
+        fontSize: 17,
+        width: 235,
+        height: 38,
+        target: { x: 205, y: 295 },
+        pos: { x: 185, y: 102 },
+      },
+      {
+        category: 'mikdash',
+        text: 'קשירה בסיב גמי במחובר לעץ',
+        fontSize: 16,
+        width: 265,
+        height: 38,
+        target: { x: 838, y: 425 },
+        pos: { x: 815, y: 655 },
+      },
+      {
+        category: 'mevi-kore',
+        text: 'ת״ק (הלכה): קדשו במחובר',
+        fontSize: 16,
+        width: 250,
+        height: 38,
+        target: { x: 508, y: 545 },
+        pos: { x: 500, y: 655 },
+      },
+      {
+        category: 'lo-mevi',
+        text: 'ר״ש: חוזר וקורא שם בתלוש',
+        fontSize: 16,
+        width: 265,
+        height: 38,
+        target: { x: 225, y: 495 },
+        pos: { x: 185, y: 655 },
+      },
+    ],
+  },
+  gentleIntro:
+    'פרק ג׳ נפתח בתיאור סדר הפרשת הביכורים בשדה: אדם יורד לשדהו ורואה תאנה, אשכול ענבים או רימון שביכרו (לפי סדר הבשלתם הטבעי), קושר סביבם סיב גמי לסימן ואומר ״הרי אלו ביכורים״. לדעת תנא קמא (הלכה) קדושת הביכורים חלה מיד במחובר ואף קודם גמר הפרי, ואילו רבי שמעון מצריך לחזור ולקרוא להם שם לאחר שיתלשו.',
+  categories: [
+    {
+      id: 'mikdash',
+      label: 'קשירה בגמי לסימן',
+      meaning: 'סיב גומא טבעי (אינו מעכב, כל סימן כשר — רמב״ם ותוי״ט)',
+      rule: 'מסמן את הפרי המבכר במחובר\u00A0✓',
+    },
+    {
+      id: 'mevi-kore',
+      label: 'תנא קמא (הלכה)',
+      meaning: 'מתקדשים בקריאת השם במחובר, ואף בפגין ובוסר (רע״ב)',
+      rule: 'אין צריך לקרוא שוב בתלוש\u00A0✓',
+    },
+    {
+      id: 'lo-mevi',
+      label: 'שיטת רבי שמעון',
+      meaning: 'דורש ״פרי״ כבשעת הבאה, וחוזר וקורא שם לאחר התלישה',
+      rule: 'אין הלכה כרבי שמעון\u00A0✕',
+    },
+  ],
+  bartenuraGroups: [
+    {
+      id: 'p3-m1-g1',
+      category: 'mevi-kore',
+      heading: 'א׳. הפרשה בבוסר ובפגין וחלות השם במחובר',
+      noFigure: true,
+      entries: canonical.bartenuraEntries.slice(0, 2),
+    },
+    {
+      id: 'p3-m1-g2',
+      category: 'lo-mevi',
+      heading: 'ב׳. שיטת רבי שמעון ופסק ההלכה',
+      noFigure: true,
+      entries: canonical.bartenuraEntries.slice(2, 3),
+    },
+  ],
+  marginNote: {
+    title: 'דיוקי מפרשים (רמב״ם, תוי״ט, יכין וקהתי)',
+    items: [
+      {
+        authority: 'מדוע קדמה תאנה לגפן?',
+        text: 'שלא כסדר הפסוק (דברים ח, ח), המשנה מונה לפי סדר ההבשלה בעונה: תאנה מבכירה ראשונה, אחריה הענבים, והרימון אחרון מפני קליפתו הקשה (תוי״ט, יכין וקהתי).',
+      },
+      {
+        authority: 'גמי, בוסר וסמדר:',
+        text: 'לרמב״ם ותוי״ט הגמי הוא סימן בלבד וניתן לקשור בכל דבר (ובתוספתא ״משיחה״). תוי״ט ויכין מוסיפים על הרע״ב שגם סמדר כשר להפרשה במחובר.',
+      },
+    ],
+  },
+};

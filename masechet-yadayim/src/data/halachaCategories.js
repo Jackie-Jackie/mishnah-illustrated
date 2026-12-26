@@ -1,0 +1,38 @@
+export const HALACHA_CATEGORIES = {
+  tahor: {
+    id: 'tahor',
+    label: 'כשר / טהור',
+    plainLabel: 'כשר / טהור',
+    subtitle: 'מים וכלי כשרים לנטילה וטהרת הידיים',
+    color: '#2D6544',
+    bg: '#EDF5F0',
+    border: '#BDD9C7',
+  },
+  tamei: {
+    id: 'tamei',
+    label: 'פוסל / מטמא',
+    plainLabel: 'פוסל / מטמא',
+    subtitle: 'מי פסול, מים ראשונים וכתבי הקודש',
+    color: '#224F84',
+    bg: '#EDF3FA',
+    border: '#BCD0E8',
+  },
+  reviit: {
+    id: 'reviit',
+    label: 'שיעור ופעולת הנטילה',
+    plainLabel: 'שיעור ופעולת הנטילה',
+    subtitle: 'רביעית מים, שתי שפיכות, כוח גברא וכלי נטילה',
+    color: '#A85A17',
+    bg: '#FCF3E8',
+    border: '#E8CAA7',
+  },
+  machloket: {
+    id: 'machloket',
+    label: 'ספק ומחלוקת',
+    plainLabel: 'ספק ומחלוקת',
+    subtitle: 'ספק ידיים, מחלוקות תנאים וויכוחי פרושים וצדוקים',
+    color: '#5A626D',
+    bg: '#F3F4F6',
+    border: '#D2D7DE',
+  },
+};

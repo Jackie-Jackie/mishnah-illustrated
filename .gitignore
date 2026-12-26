@@ -1,0 +1,18 @@
+# Dependencies & build outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+_site/
+
+# Unrelated local projects & tool caches in parent folder
+chidon-bereishit*/
+.cloudflare/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/
+.idea/

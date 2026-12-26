@@ -1,0 +1,17 @@
+{
+  "ref": "Mishnah_Makhshirin.4.3",
+  "chapter": 4,
+  "mishnah": 3,
+  "sources": {
+    "mishnah": {
+      "versionTitle": "Kehati Mishna; Jerusalem, 2016",
+      "ref": "Mishnah_Makhshirin.4.3"
+    },
+    "bartenura": {
+      "versionTitle": "Torat-Emet",
+      "ref": "Bartenura_on_Mishnah_Makhshirin.4.3"
+    }
+  },
+  "mishnahText": "הַכּוֹפֶה קְעָרָה עַל הַכֹּתֶל בִּשְׁבִיל שֶׁתִּדּוֹחַ — הֲרֵי זֶה בְּכִי יֻתַּן; אִם בִּשְׁבִיל שֶׁלֹּא יִלְקֶה הַכֹּתֶל — אֵינָן בְּכִי יֻתַּן.",
+  "bartenuraEntries": []
+}

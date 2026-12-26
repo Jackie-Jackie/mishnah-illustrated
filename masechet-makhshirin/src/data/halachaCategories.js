@@ -1,0 +1,38 @@
+export const HALACHA_CATEGORIES = {
+  'lo-ki-yutan': {
+    id: 'lo-ki-yutan',
+    label: 'אינו בכי יותן',
+    plainLabel: 'אינו בכי יותן',
+    subtitle: 'אינו מכשיר — שלא לרצון או משקה פסול',
+    color: '#2D6544',
+    bg: '#EDF5F0',
+    border: '#BDD9C7',
+  },
+  'ki-yutan': {
+    id: 'ki-yutan',
+    label: 'הרי זה בכי יותן',
+    plainLabel: 'הרי זה בכי יותן',
+    subtitle: 'מכשיר לקבל טומאה — משקה שניתן לרצון',
+    color: '#224F84',
+    bg: '#EDF3FA',
+    border: '#BCD0E8',
+  },
+  mashkeh: {
+    id: 'mashkeh',
+    label: 'שבעת המשקין',
+    plainLabel: 'שבעת המשקין',
+    subtitle: 'י״ד ש״ח ד״ם: יין, דבש, שמן, חלב, טל, דם, מים',
+    color: '#A85A17',
+    bg: '#FCF3E8',
+    border: '#E8CAA7',
+  },
+  safek: {
+    id: 'safek',
+    label: 'ספק ומחלוקת',
+    plainLabel: 'ספק ומחלוקת',
+    subtitle: 'ספקות, דיני רוב ומחלוקות תנאים',
+    color: '#5A626D',
+    bg: '#F3F4F6',
+    border: '#D2D7DE',
+  },
+};
