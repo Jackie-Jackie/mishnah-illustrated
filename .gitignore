@@ -5,6 +5,9 @@ dist/
 **/dist/
 _site/
 
+# Local synced personal review notes (stored securely in personal Cloudflare KV)
+notes/
+
 # Unrelated local projects & tool caches in parent folder
 chidon-bereishit*/
 .cloudflare/

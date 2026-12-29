@@ -3,6 +3,8 @@ import { HALACHA_CATEGORIES } from '../data/halachaCategories';
 import { formatHebrew } from '../utils/hebrew';
 
 const DEFAULT_CAT = HALACHA_CATEGORIES.ochel || Object.values(HALACHA_CATEGORIES)[0];
+const PARCHMENT_BG = '#FDFAF2';
+const GOLD_RULE = '#C8A252';
 
 function resolveBadgeClass(badgeText, fallbackVariant) {
   if (!badgeText) return fallbackVariant;
@@ -20,7 +22,7 @@ function renderSvgMedallion(medallion, showNikud) {
   const color = (HALACHA_CATEGORIES[medallion.category] || DEFAULT_CAT).color;
   return (
     <g>
-      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#FFFDF8" stroke={color} strokeWidth="2.4" />
+      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={PARCHMENT_BG} stroke={GOLD_RULE} strokeWidth="1.6" />
       <ellipse
         cx={cx}
         cy={cy}
@@ -28,18 +30,18 @@ function renderSvgMedallion(medallion, showNikud) {
         ry={ry - 7}
         fill="none"
         stroke={color}
-        strokeWidth="1"
-        strokeDasharray="4 3"
+        strokeWidth="0.95"
+        strokeDasharray="3 3"
       />
       <text
         x={cx}
-        y={cy - 18}
+        y={cy - 16}
         textAnchor="middle"
         direction="rtl"
         unicodeBidi="plaintext"
-        fontSize="34"
-        fontWeight="700"
-        fontFamily="var(--font-torah)"
+        fontSize="36"
+        fontWeight="400"
+        fontFamily="var(--font-display)"
         fill={color}
       >
         {formatHebrew(medallion.title, showNikud)}
@@ -54,7 +56,7 @@ function renderSvgMedallion(medallion, showNikud) {
           fontSize="19"
           fontWeight="700"
           fontFamily="var(--font-torah)"
-          fill="#1E1914"
+          fill="#241B12"
         >
           {formatHebrew(medallion.sub1, showNikud)}
         </text>
@@ -62,14 +64,14 @@ function renderSvgMedallion(medallion, showNikud) {
       {medallion.sub2 && (
         <text
           x={cx}
-          y={cy + 40}
+          y={cy + 39}
           textAnchor="middle"
           direction="rtl"
           unicodeBidi="plaintext"
-          fontSize="16"
-          fontWeight="600"
+          fontSize="14.5"
+          fontWeight="400"
           fontFamily="var(--font-ui)"
-          fill="#5A626D"
+          fill="#6F5B3E"
         >
           {formatHebrew(medallion.sub2, showNikud)}
         </text>
@@ -90,20 +92,25 @@ function renderSvgOverlayArrows(arrows) {
           x2={a.x2}
           y2={a.y2}
           stroke={color}
-          strokeWidth={a.width || 2.8}
-          strokeDasharray={a.dashed ? '6 4' : undefined}
+          strokeWidth={a.width ? Math.min(a.width, 2.2) : 1.8}
+          strokeOpacity="0.86"
+          strokeDasharray={a.dashed ? '5 4' : undefined}
         />
-        {a.endArrow !== false && <circle cx={a.x2} cy={a.y2} r="5.5" fill={color} />}
-        {a.startArrow && <circle cx={a.x1} cy={a.y1} r="5.5" fill={color} />}
+        {a.endArrow !== false && (
+          <circle cx={a.x2} cy={a.y2} r="4.6" fill={PARCHMENT_BG} stroke={color} strokeWidth="1.9" />
+        )}
+        {a.startArrow && (
+          <circle cx={a.x1} cy={a.y1} r="4.6" fill={PARCHMENT_BG} stroke={color} strokeWidth="1.9" />
+        )}
       </g>
     );
   });
 }
 
 /**
- * Clean, print-native overview plate used on Page 1 of a Mishnah spread.
- * Supports either left/right side callouts (`callouts`) or top/bottom horizontal labels (`labels`),
- * and displays an explicit source attribution badge (`איור למשנה` vs `איור לפירוש הרע״ב`).
+ * Clean, museum-ledger unboxed callout plate ("ירושלים המוארת").
+ * Fine hairline leader lines, hollow parchment target rings, sculpted Bellefair titles,
+ * antique-gold ledger hairlines, and crisp parchment halo for universal legibility.
  */
 export function OverviewBookPlate({ plate, showNikud, compact = false }) {
   const isTopBottom = plate.layout === 'top-bottom' || (!plate.callouts && plate.labels);
@@ -143,22 +150,26 @@ export function OverviewBookPlate({ plate, showNikud, compact = false }) {
                   /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g,
                   ''
                 ).length;
-                const fontSize = lbl.fontSize || 20;
-                const charFactor = fontSize * 0.6;
+                const baseFontSize = lbl.fontSize || 20;
+                const fontSize = Math.min(30, Math.round(baseFontSize * 1.32));
+                const charFactor = fontSize * 0.48;
                 const pillW =
-                  lbl.width || Math.min(440, Math.max(165, strippedLen * charFactor + 34));
-                const pillH = lbl.height || 46;
+                  lbl.width || Math.min(445, Math.max(162, strippedLen * charFactor + 26));
+                const pillH = lbl.height || 42;
                 const pillX = Math.min(
                   Math.max(12, lbl.pos.x - pillW / 2),
                   1000 - pillW - 12
                 );
-                const pillY = lbl.pos.y - pillH / 2;
+                const centerX = pillX + pillW / 2;
+                const ruleY = lbl.pos.y + Math.round(fontSize * 0.46);
+                const textY = lbl.pos.y + Math.round(fontSize * 0.22);
                 const hasTarget = Boolean(lbl.target);
-                const connectY = hasTarget && lbl.target.y > lbl.pos.y ? pillY + pillH : pillY;
-                const connectX = pillX + pillW / 2;
+                const targetBelow = hasTarget && lbl.target.y > lbl.pos.y;
+                const connectY = targetBelow ? ruleY + 2 : lbl.pos.y - Math.round(fontSize * 0.72);
+                const connectX = centerX;
 
                 return (
-                  <g key={idx}>
+                  <g key={idx} className="svg-ledger-callout">
                     {hasTarget && (
                       <>
                         <line
@@ -167,39 +178,50 @@ export function OverviewBookPlate({ plate, showNikud, compact = false }) {
                           x2={connectX}
                           y2={connectY}
                           stroke={cat.color}
-                          strokeWidth="2.2"
-                          strokeDasharray="5 3"
+                          strokeWidth="1.65"
+                          strokeOpacity="0.9"
                         />
                         <circle
                           cx={lbl.target.x}
                           cy={lbl.target.y}
-                          r="7.8"
-                          fill={cat.color}
-                          stroke="#FFFDF8"
-                          strokeWidth="2.4"
+                          r="5.4"
+                          fill={PARCHMENT_BG}
+                          stroke={cat.color}
+                          strokeWidth="2.2"
                         />
                       </>
                     )}
                     <rect
                       x={pillX}
-                      y={pillY}
+                      y={lbl.pos.y - pillH / 2}
                       width={pillW}
                       height={pillH}
-                      rx="9"
-                      fill="#FFFDF8"
-                      stroke={cat.color}
-                      strokeWidth="1.9"
+                      rx="6"
+                      fill="none"
+                      stroke="none"
+                    />
+                    <line
+                      x1={pillX + 10}
+                      y1={ruleY}
+                      x2={pillX + pillW - 10}
+                      y2={ruleY}
+                      stroke={GOLD_RULE}
+                      strokeWidth="1.5"
                     />
                     <text
-                      x={pillX + pillW / 2}
-                      y={lbl.pos.y + Math.round(fontSize * 0.34)}
+                      x={centerX}
+                      y={textY}
                       textAnchor="middle"
                       direction="rtl"
                       unicodeBidi="plaintext"
                       fontSize={fontSize}
-                      fontWeight="700"
-                      fontFamily="var(--font-torah)"
+                      fontWeight="400"
+                      fontFamily="var(--font-display)"
                       fill={cat.color}
+                      stroke={PARCHMENT_BG}
+                      strokeWidth="6.5"
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
                     >
                       {cleanLabel}
                     </text>
@@ -213,58 +235,73 @@ export function OverviewBookPlate({ plate, showNikud, compact = false }) {
                 const pillH = 54;
                 const pillX = isRight ? 730 : 22;
                 const pillY = c.y - pillH / 2;
-                const lineEndX = isRight ? pillX : pillX + pillW;
+                const lineEndX = isRight ? pillX + 6 : pillX + pillW - 6;
 
                 return (
-                  <g key={c.id}>
+                  <g key={c.id} className="svg-ledger-callout">
                     <polyline
                       points={`${c.target.x},${c.target.y} ${c.elbow.x},${c.elbow.y} ${lineEndX},${c.y}`}
                       fill="none"
                       stroke={cat.color}
-                      strokeWidth="1.8"
-                      strokeDasharray="5 3"
+                      strokeWidth="1.3"
+                      strokeOpacity="0.85"
                     />
                     <circle
                       cx={c.target.x}
                       cy={c.target.y}
-                      r="7"
-                      fill={cat.color}
-                      stroke="#FFFDF8"
-                      strokeWidth="2.5"
+                      r="4.8"
+                      fill={PARCHMENT_BG}
+                      stroke={cat.color}
+                      strokeWidth="1.9"
                     />
                     <rect
                       x={pillX}
                       y={pillY}
                       width={pillW}
                       height={pillH}
-                      rx="8"
-                      fill="#FFFDF8"
-                      stroke={cat.color}
-                      strokeWidth="1.6"
+                      rx="6"
+                      fill="none"
+                      stroke="none"
+                    />
+                    <line
+                      x1={pillX + 12}
+                      y1={c.y + 4}
+                      x2={pillX + pillW - 12}
+                      y2={c.y + 4}
+                      stroke={GOLD_RULE}
+                      strokeWidth="1.4"
                     />
                     <text
                       x={pillX + pillW / 2}
-                      y={c.y - 4}
+                      y={c.y - 5}
                       textAnchor="middle"
                       direction="rtl"
                       unicodeBidi="plaintext"
-                      fontSize="19.5"
-                      fontWeight="700"
-                      fontFamily="var(--font-torah)"
-                      fill="#1E1914"
+                      fontSize="25"
+                      fontWeight="400"
+                      fontFamily="var(--font-display)"
+                      fill="#241B12"
+                      stroke={PARCHMENT_BG}
+                      strokeWidth="5.5"
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
                     >
                       {formatHebrew(c.title, showNikud)}
                     </text>
                     <text
                       x={pillX + pillW / 2}
-                      y={c.y + 18}
+                      y={c.y + 23}
                       textAnchor="middle"
                       direction="rtl"
                       unicodeBidi="plaintext"
-                      fontSize="16.5"
+                      fontSize="16"
                       fontWeight="700"
-                      fontFamily="var(--font-torah)"
+                      fontFamily="var(--font-ui)"
                       fill={cat.color}
+                      stroke={PARCHMENT_BG}
+                      strokeWidth="4.5"
+                      strokeLinejoin="round"
+                      paintOrder="stroke"
                     >
                       {formatHebrew(c.sub, showNikud)}
                     </text>
@@ -317,23 +354,27 @@ export function SpecimenInlinePlate({ illustration, showNikud }) {
               /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g,
               ''
             ).length;
-            const fontSize = lbl.fontSize || (isWide ? 21 : 28);
-            const charFactor = isWide ? fontSize * 0.6 : fontSize * 0.65;
+            const rawSize = lbl.fontSize || (isWide ? 21 : 28);
+            const fontSize = Math.min(36, Math.round(rawSize * 1.24));
+            const charFactor = isWide ? fontSize * 0.48 : fontSize * 0.5;
             const pillW =
               lbl.width ||
-              Math.min(465, Math.max(isWide ? 165 : 220, strippedLen * charFactor + 38));
-            const pillH = lbl.height || (isWide ? 46 : 60);
+              Math.min(460, Math.max(isWide ? 162 : 212, strippedLen * charFactor + 28));
+            const pillH = lbl.height || (isWide ? 42 : 54);
             const pillX = Math.min(
               Math.max(12, lbl.pos.x - pillW / 2),
               1000 - pillW - 12
             );
-            const pillY = lbl.pos.y - pillH / 2;
+            const centerX = pillX + pillW / 2;
+            const ruleY = lbl.pos.y + Math.round(fontSize * 0.46);
+            const textY = lbl.pos.y + Math.round(fontSize * 0.22);
             const hasTarget = Boolean(lbl.target);
-            const connectY = hasTarget && lbl.target.y > lbl.pos.y ? pillY + pillH : pillY;
-            const connectX = pillX + pillW / 2;
+            const targetBelow = hasTarget && lbl.target.y > lbl.pos.y;
+            const connectY = targetBelow ? ruleY + 2 : lbl.pos.y - Math.round(fontSize * 0.72);
+            const connectX = centerX;
 
             return (
-              <g key={idx}>
+              <g key={idx} className="svg-ledger-callout">
                 {hasTarget && (
                   <>
                     <line
@@ -342,39 +383,50 @@ export function SpecimenInlinePlate({ illustration, showNikud }) {
                       x2={connectX}
                       y2={connectY}
                       stroke={cat.color}
-                      strokeWidth={isWide ? '2.2' : '3'}
-                      strokeDasharray="6 4"
+                      strokeWidth={isWide ? '1.7' : '2.2'}
+                      strokeOpacity="0.9"
                     />
                     <circle
                       cx={lbl.target.x}
                       cy={lbl.target.y}
-                      r={isWide ? '8' : '10'}
-                      fill={cat.color}
-                      stroke="#FFFDF8"
-                      strokeWidth="2.8"
+                      r={isWide ? '5.6' : '7.2'}
+                      fill={PARCHMENT_BG}
+                      stroke={cat.color}
+                      strokeWidth={isWide ? '2.2' : '2.6'}
                     />
                   </>
                 )}
                 <rect
                   x={pillX}
-                  y={pillY}
+                  y={lbl.pos.y - pillH / 2}
                   width={pillW}
                   height={pillH}
-                  rx="10"
-                  fill="#FFFDF8"
-                  stroke={cat.color}
-                  strokeWidth={isWide ? '2' : '2.6'}
+                  rx="7"
+                  fill="none"
+                  stroke="none"
+                />
+                <line
+                  x1={pillX + 10}
+                  y1={ruleY}
+                  x2={pillX + pillW - 10}
+                  y2={ruleY}
+                  stroke={GOLD_RULE}
+                  strokeWidth={isWide ? '1.5' : '1.9'}
                 />
                 <text
-                  x={pillX + pillW / 2}
-                  y={lbl.pos.y + Math.round(fontSize * 0.34)}
+                  x={centerX}
+                  y={textY}
                   textAnchor="middle"
                   direction="rtl"
                   unicodeBidi="plaintext"
                   fontSize={fontSize}
-                  fontWeight="700"
-                  fontFamily="var(--font-torah)"
+                  fontWeight="400"
+                  fontFamily="var(--font-display)"
                   fill={cat.color}
+                  stroke={PARCHMENT_BG}
+                  strokeWidth={isWide ? '6.5' : '7.5'}
+                  strokeLinejoin="round"
+                  paintOrder="stroke"
                 >
                   {cleanLabel}
                 </text>

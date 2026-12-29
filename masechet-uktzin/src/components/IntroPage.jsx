@@ -1,5 +1,6 @@
 import React from 'react';
 import { formatHebrew } from '../utils/hebrew';
+import { PageNoteTrigger } from './PageNotes';
 
 export function IntroPage({ intro, folio, showNikud = true }) {
   const opening = intro.paragraphs.slice(0, 2);
@@ -11,7 +12,11 @@ export function IntroPage({ intro, folio, showNikud = true }) {
     <article id="section-intro" className="book-page intro-page" aria-label="עמוד א׳ · שער והקדמת קהתי">
       <div className="book-running-head">
         <span className="running-tractate">{intro.tractate}</span>
-        <span className="running-loc">סדר טהרות · הקדמה כללית</span>
+        <span className="running-ornament" aria-hidden="true">◆</span>
+        <span className="running-loc-wrap">
+          <span className="running-loc">סדר טהרות · הקדמה כללית</span>
+          <PageNoteTrigger pageId="intro" pageLabel="שער והקדמה למסכת" />
+        </span>
       </div>
 
       {/* Serene Cover Title + Botanical Header Vignette */}

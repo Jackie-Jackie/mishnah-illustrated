@@ -3,6 +3,7 @@ import { HALACHA_CATEGORIES } from '../data/halachaCategories';
 import { formatHebrew } from '../utils/hebrew';
 import { OverviewBookPlate, SpecimenInlinePlate } from './BookPlate';
 import { HalachicTable } from './HalachicTable';
+import { PageNoteTrigger } from './PageNotes';
 
 const FALLBACK_CAT = HALACHA_CATEGORIES.ochel || Object.values(HALACHA_CATEGORIES)[0];
 
@@ -96,8 +97,15 @@ export function MishnahBookPages({ mishnah, showNikud, folios }) {
       >
         <div className="book-running-head">
           <span className="running-tractate">{mishnah.tractate}</span>
-          <span className="running-loc">
-            {mishnah.chapterNum} · {mishnah.mishnahNum}
+          <span className="running-ornament" aria-hidden="true">◆</span>
+          <span className="running-loc-wrap">
+            <span className="running-loc">
+              {mishnah.chapterNum} · {mishnah.mishnahNum}
+            </span>
+            <PageNoteTrigger
+              pageId={mishnah.id}
+              pageLabel={`${mishnah.chapterNum} ${mishnah.mishnahNum} · ${mishnah.title}`}
+            />
           </span>
         </div>
 
@@ -244,8 +252,15 @@ export function MishnahBookPages({ mishnah, showNikud, folios }) {
       >
         <div className="book-running-head">
           <span className="running-tractate">{mishnah.tractate}</span>
-          <span className="running-loc">
-            {mishnah.chapterNum} · {mishnah.mishnahNum}
+          <span className="running-ornament" aria-hidden="true">◆</span>
+          <span className="running-loc-wrap">
+            <span className="running-loc">
+              {mishnah.chapterNum} · {mishnah.mishnahNum}
+            </span>
+            <PageNoteTrigger
+              pageId={mishnah.id}
+              pageLabel={`${mishnah.chapterNum} ${mishnah.mishnahNum} · ${mishnah.title}`}
+            />
           </span>
         </div>
 
@@ -358,8 +373,15 @@ export function MishnahBookPages({ mishnah, showNikud, folios }) {
               <span className="running-tractate">
                 פירוש רבי עובדיה מברטנורא{pIdx > 0 ? ' (המשך)' : ''}
               </span>
-              <span className="running-loc">
-                {mishnah.tractate} · {mishnah.chapterNum} · {mishnah.mishnahNum}
+              <span className="running-ornament" aria-hidden="true">◆</span>
+              <span className="running-loc-wrap">
+                <span className="running-loc">
+                  {mishnah.tractate} · {mishnah.chapterNum} · {mishnah.mishnahNum}
+                </span>
+                <PageNoteTrigger
+                  pageId={`${mishnah.id}-b${pIdx + 1}`}
+                  pageLabel={`${mishnah.chapterNum} ${mishnah.mishnahNum} · ברטנורא${pIdx > 0 ? ` (${pIdx + 1})` : ''}`}
+                />
               </span>
             </div>
 

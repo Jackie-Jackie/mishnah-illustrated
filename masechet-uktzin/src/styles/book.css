@@ -1,34 +1,37 @@
 :root {
-  /* Desk & Book Paper Palette */
-  --desk-bg: #e9e2d4;
-  --paper-bg: #fffdf8;
-  --paper-tint: #faf5ea;
-  --ink: #1e1914;
-  --ink-soft: #4e4438;
-  --ink-muted: #7c7060;
-  --rule: #ddd2be;
-  --rule-strong: #c6b699;
-  --gold: #8c6922;
+  /* Illuminated Jerusalem Parchment Palette ("ירושלים המוארת") */
+  --desk-bg: #ebe4d6;
+  --paper-bg: #fdfaf2;
+  --paper-tint: #f8f1e0;
+  --ink: #241b12;
+  --ink-soft: #4c3e2f;
+  --ink-muted: #7a674e;
+  --rule: #e2d5bc;
+  --rule-strong: #d4bf98;
+  --gold: #946b1d;
+  --gold-rule: #c4a052;
+  --gold-soft: #dcc491;
 
   /* 4 Quiet, Classical Halachic Colors */
-  --cat-ochel: #2d6544;
-  --cat-ochel-bg: #edf5f0;
-  --cat-ochel-border: #bdd9c7;
+  --cat-ochel: #26593b;
+  --cat-ochel-bg: #eef5f0;
+  --cat-ochel-border: #bfd7c6;
 
-  --cat-shomer: #224f84;
-  --cat-shomer-bg: #edf3fa;
-  --cat-shomer-border: #bcd0e8;
+  --cat-shomer: #224b7c;
+  --cat-shomer-bg: #eef3f9;
+  --cat-shomer-border: #bed0e6;
 
-  --cat-yad: #a85a17;
-  --cat-yad-bg: #fcf3e8;
-  --cat-yad-border: #e8caa7;
+  --cat-yad: #9c5317;
+  --cat-yad-bg: #fbf2e6;
+  --cat-yad-border: #e6c8a4;
 
-  --cat-neither: #5a626d;
-  --cat-neither-bg: #f3f4f6;
-  --cat-neither-border: #d2d7de;
+  --cat-neither: #575e67;
+  --cat-neither-bg: #f3f3f4;
+  --cat-neither-border: #d4d6db;
 
+  --font-display: 'Bellefair', 'Frank Ruhl Libre', Georgia, serif;
   --font-torah: 'Frank Ruhl Libre', 'David Libre', 'David', Georgia, serif;
-  --font-ui: 'Assistant', 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ui: 'Miriam Libre', 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 *,
@@ -233,7 +236,7 @@ button {
   max-width: 100%;
   min-height: 297mm;
   background: var(--paper-bg);
-  border: 1px solid #d7cbb4;
+  border: 1px solid #decba8;
   box-shadow:
     0 12px 34px rgba(38, 28, 16, 0.12),
     0 2px 6px rgba(38, 28, 16, 0.06);
@@ -244,15 +247,15 @@ button {
   scroll-margin-top: 66px;
 }
 
-/* Running Book Header & Footer */
+/* Running Book Header & Footer ("ירושלים המוארת" double gold hairline) */
 .book-running-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  border-bottom: 1.5px solid var(--ink);
-  padding-bottom: 0.32rem;
-  margin-bottom: 0.85rem;
-  font-family: var(--font-torah);
+  border-bottom: 1px solid var(--gold-rule);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.8rem;
+  font-family: var(--font-display);
   position: relative;
 }
 
@@ -262,18 +265,31 @@ button {
   left: 0;
   right: 0;
   bottom: -4px;
-  border-bottom: 0.6px solid var(--rule-strong);
+  border-bottom: 0.65px solid rgba(196, 160, 82, 0.48);
 }
 
 .running-tractate {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--ink);
+  font-size: 1.14rem;
+  font-weight: 400;
+  color: #6f531d;
+}
+
+.running-ornament {
+  color: var(--gold-rule);
+  font-size: 0.68rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.running-loc-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .running-loc {
-  font-size: 0.94rem;
-  color: var(--ink-soft);
+  font-size: 1.02rem;
+  color: #6f531d;
 }
 
 .book-running-foot {
@@ -309,9 +325,9 @@ button {
 
 .intro-main-title {
   margin: 0.05rem 0 0.1rem;
-  font-family: var(--font-torah);
-  font-size: 1.85rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 2.08rem;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -449,62 +465,65 @@ button {
 }
 
 .chapter-kicker {
-  font-family: var(--font-torah);
-  font-size: 0.92rem;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
   color: var(--gold);
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 .chapter-main-heading {
-  margin: 0.05rem 0 0;
-  font-family: var(--font-torah);
-  font-size: 1.65rem;
-  font-weight: 700;
+  margin: 0.04rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.84rem;
+  font-weight: 400;
   color: var(--ink);
+  letter-spacing: 0.01em;
 }
 
 .chapter-main-heading--sm {
-  font-size: 1.45rem;
+  font-size: 1.62rem;
 }
 
 .mishnah-box {
-  background: var(--paper-tint);
-  border: 1px solid var(--rule-strong);
-  border-right: 4px solid var(--gold);
-  border-radius: 6px;
-  padding: 0.8rem 1.2rem;
-  font-family: var(--font-torah);
-  font-size: 1.5rem;
-  line-height: 1.88;
-  color: var(--ink);
+  background: linear-gradient(to left, #f8f1e0, #fbf6ea);
+  border: none;
+  border-top: 1px solid var(--gold-soft);
+  border-bottom: 1px solid var(--gold-soft);
+  border-right: 3.5px solid #b88c34;
+  border-radius: 3px;
+  padding: 0.72rem 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.56rem;
+  line-height: 1.66;
+  color: #221910;
   text-align: justify;
 }
 
 .mishnah-box--long {
-  padding: 0.62rem 1rem;
-  font-size: 1.15rem;
-  line-height: 1.66;
+  padding: 0.56rem 0.96rem;
+  font-size: 1.24rem;
+  line-height: 1.52;
 }
 
 .mishnah-box--compact {
-  padding: 0.65rem 1rem;
-  font-size: 1.28rem;
-  line-height: 1.72;
+  padding: 0.58rem 0.98rem;
+  font-size: 1.36rem;
+  line-height: 1.56;
 }
 
 .gentle-intro-text {
-  margin: 0.65rem 0 0.6rem;
-  font-family: var(--font-torah);
-  font-size: 0.98rem;
-  line-height: 1.62;
+  margin: 0.6rem 0 0.56rem;
+  font-family: var(--font-ui);
+  font-size: 0.89rem;
+  line-height: 1.58;
   color: var(--ink-soft);
 }
 
 .gentle-intro-text--tight {
-  margin: 0.45rem 0 0.45rem;
-  font-size: 0.91rem;
-  line-height: 1.5;
+  margin: 0.42rem 0 0.42rem;
+  font-size: 0.83rem;
+  line-height: 1.46;
 }
 
 .dispute-strip-row {
@@ -608,13 +627,13 @@ button {
   line-height: 1.48;
 }
 
-/* Overview Pear Plate on Page 1 */
+/* Overview Plate on Page 1 */
 .overview-plate-card {
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  padding: 0.5rem 0.7rem 0.45rem;
+  border: 1px solid #e4d6bb;
+  border-radius: 7px;
+  padding: 0.46rem 0.68rem 0.42rem;
   background: var(--paper-bg);
-  margin-top: 0.15rem;
+  margin-top: 0.14rem;
 }
 
 .overview-plate-stage {
@@ -631,10 +650,10 @@ button {
 
 .overview-plate-caption {
   text-align: center;
-  font-family: var(--font-torah);
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-  margin-top: 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.83rem;
+  color: #6e5a3b;
+  margin-top: 0.24rem;
 }
 
 /* Shared Botanical Image + SVG Overlay */
@@ -644,6 +663,7 @@ button {
   object-fit: cover;
   display: block;
   mix-blend-mode: multiply;
+  filter: brightness(1.035) contrast(1.045);
   user-select: none;
 }
 
@@ -681,11 +701,11 @@ button {
   grid-template-columns: minmax(0, 1.58fr) minmax(0, 0.8fr);
   gap: 0.65rem;
   align-items: center;
-  border: 1px solid var(--rule);
-  border-right: 4px solid var(--row-color);
-  border-radius: 7px;
+  border: 1px solid #e6dac2;
+  border-right: 3.5px solid var(--row-color);
+  border-radius: 6px;
   padding: 0.44rem 0.68rem;
-  background: #fffefb;
+  background: #fefcf6;
 }
 
 .bartenura-row--full {
@@ -693,12 +713,12 @@ button {
 }
 
 .row-clause-heading {
-  font-family: var(--font-torah);
-  font-size: 0.94rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 400;
   color: var(--row-color);
-  margin: 0 0 0.24rem;
-  padding-bottom: 0.14rem;
+  margin: 0 0 0.22rem;
+  padding-bottom: 0.12rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -713,13 +733,13 @@ button {
   font-family: var(--font-torah);
   font-size: 0.885rem;
   line-height: 1.44;
-  color: var(--ink);
+  color: #362c21;
   text-align: justify;
 }
 
 .row-entry-dh {
   font-weight: 700;
-  color: var(--row-color);
+  color: #7a5818;
   margin-left: 0.24rem;
 }
 
@@ -727,7 +747,7 @@ button {
 .row-figure {
   margin: 0;
   background: var(--paper-bg);
-  border: 1px solid #ebe2d2;
+  border: 1px solid #e9dec7;
   border-radius: 6px;
   padding: 0.25rem 0.32rem 0.35rem;
   display: flex;
@@ -741,10 +761,10 @@ button {
 }
 
 .row-figure-caption {
-  font-family: var(--font-torah);
-  font-size: 0.8rem;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
   font-weight: 700;
-  color: var(--ink);
+  color: #5b482f;
   text-align: center;
   margin-top: 0.16rem;
   line-height: 1.3;
@@ -892,15 +912,16 @@ button {
 
 /* Single-row multi-chapter desktop toolbar refinement */
 .desk-toolbar-inner {
-  max-width: 1360px;
-  padding: 0.38rem 0.75rem;
-  gap: 0.4rem;
+  max-width: 1380px;
+  padding: 0.34rem 0.65rem;
+  gap: 0.32rem;
 }
-.toolbar-title { font-size: 1.02rem; }
-.toolbar-sub { font-size: 0.75rem; margin-right: 0.3rem; }
-.chapter-tab { font-size: 0.8rem; padding: 0.18rem 0.44rem; }
-.jump-pill { font-size: 0.8rem; padding: 0.18rem 0.38rem; }
-.btn-quiet { font-size: 0.8rem; padding: 0.3rem 0.58rem; }
+.toolbar-title { font-family: var(--font-display); font-size: 1.12rem; font-weight: 400; }
+.toolbar-sub { font-size: 0.72rem; margin-right: 0.26rem; }
+.chapter-tab { font-size: 0.78rem; padding: 0.16rem 0.38rem; }
+.jump-pill { font-size: 0.78rem; padding: 0.16rem 0.34rem; }
+.btn-quiet { font-size: 0.76rem; padding: 0.26rem 0.48rem; }
+.btn-library-back { font-size: 0.76rem; padding: 0.26rem 0.48rem; }
 
 /* ==================== Library Back Button & Drawer Link ==================== */
 .btn-library-back {
@@ -1619,7 +1640,7 @@ button {
     min-height: auto;
     padding: 1rem 0.9rem;
     border-radius: 8px;
-    scroll-margin-top: 166px;
+    scroll-margin-top: 204px;
     overflow-x: clip;
   }
 
@@ -1674,6 +1695,336 @@ button {
   }
 }
 
+/* ==================== Quiet Print-Hidden Page Notes & Sync Drawer ==================== */
+.page-note-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.1rem 0.44rem;
+  border-radius: 999px;
+  border: 1px solid #e2d3b5;
+  background: rgba(250, 244, 230, 0.85);
+  color: #7c6236;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.page-note-trigger:hover {
+  background: #f4e8cd;
+  border-color: var(--gold-rule);
+  color: var(--ink);
+}
+
+.page-note-trigger--has-open {
+  background: #fbf0dc;
+  border-color: #c88e32;
+  color: #8c5214;
+}
+
+.notes-drawer-panel {
+  width: min(410px, 94vw);
+  background: #fdfaf2;
+}
+
+.notes-drawer-title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.notes-drawer-sub {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 0.12rem;
+}
+
+.notes-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.notes-pin-box {
+  background: var(--paper-tint);
+  border: 1px solid var(--gold-soft);
+  border-radius: 10px;
+  padding: 1.15rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.notes-pin-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #efe3c8;
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+}
+
+.notes-pin-heading {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.notes-pin-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.notes-pin-input {
+  width: 100%;
+  max-width: 190px;
+  text-align: center;
+  letter-spacing: 0.28em;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--rule-strong);
+  background: #fffdf8;
+  color: var(--ink);
+}
+
+.notes-scope-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.notes-scope-tab {
+  flex: 1;
+  padding: 0.38rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-bg);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.notes-scope-tab.active {
+  background: #241b12;
+  color: #fdfaf2;
+  border-color: #241b12;
+}
+
+.notes-compose-form {
+  background: var(--paper-tint);
+  border: 1px solid var(--gold-soft);
+  border-radius: 9px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.notes-compose-target {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.notes-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.notes-cat-chip {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-bg);
+  color: var(--ink-soft);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.notes-cat-chip.active {
+  background: #efe2c4;
+  border-color: var(--gold-rule);
+  color: #6b4c14;
+}
+
+.notes-textarea {
+  width: 100%;
+  resize: vertical;
+  border-radius: 7px;
+  border: 1px solid var(--rule-strong);
+  background: #fffdf8;
+  padding: 0.5rem 0.65rem;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.notes-submit-btn {
+  justify-content: center;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+}
+
+.notes-error {
+  font-size: 0.78rem;
+  color: #9b2c2c;
+  background: #fdf0f0;
+  border: 1px solid #ecc6c6;
+  border-radius: 6px;
+  padding: 0.32rem 0.55rem;
+  width: 100%;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.notes-empty {
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  padding: 1.1rem 0.5rem;
+}
+
+.note-card {
+  background: #fffdf8;
+  border: 1px solid var(--rule-strong);
+  border-right: 3.5px solid #c68d2e;
+  border-radius: 8px;
+  padding: 0.6rem 0.72rem;
+}
+
+.note-card--resolved {
+  border-right-color: var(--cat-ochel);
+  opacity: 0.86;
+}
+
+.note-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.note-cat-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.06rem 0.45rem;
+  border-radius: 999px;
+  background: #f5ebd4;
+  color: #6f5219;
+}
+
+.note-page-ref {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.note-status-badge {
+  margin-right: auto;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.05rem 0.42rem;
+  border-radius: 999px;
+}
+
+.note-status--open {
+  background: var(--cat-yad-bg);
+  color: var(--cat-yad);
+}
+
+.note-status--done {
+  background: var(--cat-ochel-bg);
+  color: var(--cat-ochel);
+}
+
+.note-card-text {
+  margin: 0 0 0.4rem;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.note-agent-reply {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  background: var(--cat-ochel-bg);
+  border: 1px solid var(--cat-ochel-border);
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  color: var(--cat-ochel);
+  margin-bottom: 0.4rem;
+}
+
+.note-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-top: 0.3rem;
+  border-top: 1px dashed var(--rule);
+}
+
+.note-date {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.note-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.note-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 5px;
+  border: 1px solid var(--rule);
+  background: var(--paper-bg);
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.note-mini-btn:hover {
+  border-color: var(--gold-rule);
+  color: var(--ink);
+}
+
+.note-mini-btn--danger:hover {
+  border-color: #c96464;
+  color: #9b2c2c;
+}
+
+.notes-footer-lock {
+  margin-top: 1.1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: center;
+}
+
 /* ==================== EXACT A4 PDF / PRINT OUTPUT ==================== */
 @page {
   size: A4 portrait;
@@ -1695,7 +2046,9 @@ button {
   }
 
   .desk-toolbar,
-  .drawer-backdrop {
+  .drawer-backdrop,
+  .page-note-trigger,
+  .notes-drawer-backdrop {
     display: none !important;
   }
 

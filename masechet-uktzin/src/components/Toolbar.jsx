@@ -1,5 +1,6 @@
 import React from 'react';
-import { BookOpen, Map, Printer, Type } from 'lucide-react';
+import { BookOpen, Map, MessageSquarePlus, Printer, Type } from 'lucide-react';
+import { usePageNotes } from './PageNotes';
 
 const CHAPTER_TABS = [
   { id: 'all', label: 'כל המסכת' },
@@ -64,6 +65,7 @@ export function Toolbar({
   visiblePages,
   totalTractatePages,
 }) {
+  const notesCtx = usePageNotes();
   const jumps = CHAPTER_JUMPS[activeChapter] || CHAPTER_JUMPS.all;
   const subLabel =
     activeChapter === 'all'
@@ -130,6 +132,18 @@ export function Toolbar({
           >
             <Type size={15} />
             <span>{showNikud ? 'ניקוד' : 'ללא ניקוד'}</span>
+          </button>
+
+          <button
+            type="button"
+            className={`btn-quiet ${notesCtx?.unlocked && notesCtx?.openCountTotal > 0 ? 'active' : ''}`}
+            onClick={() => notesCtx?.openForPage(null, null)}
+            title="הערות עריכה מסונכרנות"
+          >
+            <MessageSquarePlus size={15} />
+            <span>
+              הערות{notesCtx?.unlocked && notesCtx.openCountTotal > 0 ? ` (${notesCtx.openCountTotal})` : ''}
+            </span>
           </button>
 
           <button type="button" className="btn-quiet btn-pdf" onClick={onPrint}>

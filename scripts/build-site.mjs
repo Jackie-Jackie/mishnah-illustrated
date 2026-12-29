@@ -41,6 +41,12 @@ fs.copyFileSync(
   path.join(outDir, 'index.html')
 );
 
+// Copy Cloudflare Pages Functions (/api/notes) if present
+const functionsDir = path.join(root, 'functions');
+if (fs.existsSync(functionsDir)) {
+  copyDir(functionsDir, path.join(outDir, 'functions'));
+}
+
 const skipInstall = process.env.SKIP_INSTALL === '1';
 
 for (const t of TRACTATES) {

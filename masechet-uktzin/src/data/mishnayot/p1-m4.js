@@ -4,7 +4,7 @@ export const MISHNAH_P1_M4 = {
   id: '1-4',
   singlePage: true,
   compactSheet1: true,
-  forceDense: 'dense',
+  forceDense: 'xl',
   tractate: 'מסכת עוקצין',
   chapterNum: 'פרק א׳',
   mishnahNum: 'משנה ד׳',

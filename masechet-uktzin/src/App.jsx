@@ -3,6 +3,7 @@ import { Toolbar } from './components/Toolbar';
 import { TractateDrawer } from './components/TractateDrawer';
 import { IntroPage } from './components/IntroPage';
 import { MishnahBookPages } from './components/MishnahBookPages';
+import { PageNotesDrawer, PageNotesProvider } from './components/PageNotes';
 import { CHAPTER_1_INTRO, CHAPTER_1_MISHNAYOT } from './data/chapter1';
 import { CHAPTER_2_MISHNAYOT } from './data/chapter2';
 import { CHAPTER_3_MISHNAYOT } from './data/chapter3';
@@ -79,7 +80,7 @@ export default function App() {
   };
 
   return (
-    <>
+    <PageNotesProvider tractate="uktzin">
       <Toolbar
         activeChapter={activeChapter}
         onSelectChapter={handleSelectChapter}
@@ -112,6 +113,8 @@ export default function App() {
         onClose={() => setDrawerOpen(false)}
         onJumpTo={handleJumpTo}
       />
-    </>
+
+      <PageNotesDrawer />
+    </PageNotesProvider>
   );
 }
