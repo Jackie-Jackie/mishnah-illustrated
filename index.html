@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf6ee" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="המשנה המאוירת" />
+    <title>ספריית המשנה המאוירת · מהדורת אטלס לקריאה ולהדפסה</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e1914'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='serif' font-weight='700' font-size='30' fill='%23faf6ee'%3E%D7%9E%D7%A9%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #e9e2d4;
+        --paper: #fffdf8;
+        --tint: #faf5ea;
+        --ink: #1e1914;
+        --soft: #4e4438;
+        --muted: #7c7060;
+        --rule: #d7cbb4;
+        --rule-strong: #c6b699;
+        --gold: #8c6922;
+        --gold-bg: #f6eedb;
+        --green: #2d6544;
+        --green-bg: #edf5f0;
+        --green-border: #bdd9c7;
+        --indigo: #224f84;
+        --ochre: #a85a17;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        background-image: radial-gradient(circle at 50% 0%, rgba(255, 253, 248, 0.58), transparent 65%);
+        color: var(--ink);
+        font-family: 'Assistant', sans-serif;
+        padding: 2.2rem 1.15rem 3.5rem;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1.35rem;
+        border-bottom: 1.5px solid var(--rule-strong);
+      }
+      .kicker {
+        font-family: 'Frank Ruhl Libre', serif;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.03em;
+      }
+      h1 {
+        font-family: 'Frank Ruhl Libre', serif;
+        font-size: clamp(1.85rem, 5vw, 2.45rem);
+        margin: 0.3rem 0 0.45rem;
+        color: var(--ink);
+      }
+      .lead {
+        font-family: 'Frank Ruhl Libre', serif;
+        font-size: 1.04rem;
+        color: var(--soft);
+        max-width: 700px;
+        margin: 0 auto 1rem;
+        line-height: 1.66;
+      }
+      .hero-pills {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.45rem;
+      }
+      .hero-pill {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 0.22rem 0.68rem;
+        border-radius: 999px;
+        background: var(--paper);
+        border: 1px solid var(--rule-strong);
+        color: var(--soft);
+      }
+      .section-heading {
+        font-family: 'Frank Ruhl Libre', serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--gold);
+        margin: 1.6rem 0 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .section-heading::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--rule-strong);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 1.15rem;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: inherit;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-top: 4px solid var(--accent, var(--gold));
+        border-radius: 12px;
+        padding: 1.2rem 1.3rem;
+        box-shadow: 0 8px 24px rgba(38, 28, 16, 0.08);
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .card:hover,
+      .card:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px rgba(38, 28, 16, 0.14);
+        border-color: var(--gold);
+        outline: none;
+      }
+      .card:active {
+        transform: scale(0.99);
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.65rem;
+        flex-wrap: wrap;
+      }
+      .card-badges {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+      .mono {
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+        background: var(--ink);
+        color: #faf6ee;
+        display: grid;
+        place-items: center;
+        font-family: 'Frank Ruhl Libre', serif;
+        font-weight: 700;
+        font-size: 1.12rem;
+        flex-shrink: 0;
+      }
+      .seder {
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 0.14rem 0.56rem;
+        border-radius: 999px;
+        background: var(--tint);
+        border: 1px solid var(--rule);
+        color: var(--gold);
+      }
+      .edition-badge {
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 0.14rem 0.56rem;
+        border-radius: 999px;
+        background: var(--green-bg);
+        border: 1px solid var(--green-border);
+        color: var(--green);
+      }
+      .card h2 {
+        font-family: 'Frank Ruhl Libre', serif;
+        font-size: 1.5rem;
+        margin: 0 0 0.35rem;
+        color: var(--ink);
+      }
+      .desc {
+        font-size: 0.93rem;
+        color: var(--soft);
+        line-height: 1.58;
+        margin: 0 0 0.95rem;
+        flex: 1;
+      }
+      .meta {
+        font-family: 'Frank Ruhl Libre', serif;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--accent, var(--gold));
+        padding-top: 0.65rem;
+        border-top: 1px solid #ede5d5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .open-cta {
+        white-space: nowrap;
+      }
+      footer {
+        text-align: center;
+        margin-top: 2.4rem;
+        padding-top: 1.1rem;
+        border-top: 1px solid var(--rule);
+        font-family: 'Frank Ruhl Libre', serif;
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      @media (max-width: 640px) {
+        body {
+          padding: 1.35rem 0.85rem 2.5rem;
+        }
+        header {
+          margin-bottom: 1.4rem;
+          padding-bottom: 1rem;
+        }
+        .lead {
+          font-size: 0.96rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 0.9rem;
+        }
+        .card {
+          padding: 1.05rem 1.1rem;
+        }
+        .card h2 {
+          font-size: 1.38rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="kicker">מהדורת אטלס מאוירת · נוסח קהתי (תשע״ו) · פירוש הרע״ב (תורת אמת וילנא)</div>
+        <h1>ספריית המשנה המאוירת</h1>
+        <p class="lead">
+          חמש מסכתות שלמות לקריאה נוחה מהנייד ולהדפסה מדויקת בעמודי A4 ו־PDF, מלוות בלוחות צבעי מים ודיו ספיה, טבלאות הלכתיות מודפסות, פירוש הרע״ב במלואו ונאמנות 1:1 לנוסח ולניקוד.
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill">מותאם לנייד ול־PDF</span>
+          <span class="hero-pill">ניקוד מדויק 1:1</span>
+          <span class="hero-pill">פירוש הרע״ב מלא</span>
+          <span class="hero-pill">5 מסכתות · 169 משניות</span>
+        </div>
+      </header>
+
+      <div class="section-heading">מהדורות משודרגות (ריוויו 7 מפרשים + לוחות וטבלאות)</div>
+      <main class="grid">
+        <a class="card" href="./uktzin/" style="--accent: #2d6544">
+          <div class="card-top">
+            <span class="mono">עו</span>
+            <div class="card-badges">
+              <span class="edition-badge">דפי עזר מאוירים · ירושלים המוארת</span>
+              <span class="seder">סדר טהרות</span>
+            </div>
+          </div>
+          <h2>מסכת עוקצין</h2>
+          <p class="desc">
+            אטלס דפי עזר מאוירים בנוסח תורת אמת (CC-BY-NC) עם עוגנים ממוספרים בגוף המשנה, 30 לוחות בסגנון ״ירושלים המוארת״ (כולל לוחות להבהרת שיטות המפרשים), ביאורי עזר מקוריים ומגירת ברטנורא מלאה בלחיצה.
+          </p>
+          <div class="meta">
+            <span>3 פרקים · 28 משניות · 34 עמודי A4</span>
+            <span class="open-cta">פתיחת הספר ←</span>
+          </div>
+        </a>
+
+        <a class="card" href="./bikkurim/" style="--accent: #2d6544">
+          <div class="card-top">
+            <span class="mono">בכ</span>
+            <div class="card-badges">
+              <span class="edition-badge">מהדורה משודרגת · 7 מפרשים</span>
+              <span class="seder">סדר זרעים</span>
+            </div>
+          </div>
+          <h2>מסכת ביכורים</h2>
+          <p class="desc">
+            שבעת המינים, הברכה, מפת עבר הירדן, אתרוג ותרומות, תהלוכת הביכורים לירושלים והבאתם לעזרה (19 לוחות ייעודיים, טבלאות השוואה ופירוש הרע״ב מלא).
+          </p>
+          <div class="meta">
+            <span>4 פרקים · 39 משניות · 63 עמודי A4</span>
+            <span class="open-cta">פתיחת הספר ←</span>
+          </div>
+        </a>
+      </main>
+
+      <div class="section-heading">מסכתות נוספות בספרייה</div>
+      <section class="grid" aria-label="מסכתות נוספות">
+        <a class="card" href="./yadayim/" style="--accent: #224f84">
+          <div class="card-top">
+            <span class="mono">יד</span>
+            <div class="card-badges">
+              <span class="seder">סדר טהרות</span>
+            </div>
+          </div>
+          <h2>מסכת ידיים</h2>
+          <p class="desc">
+            מי רביעית וכלי נטילה, שתי שפיכות, כתבי הקודש ושיר השירים, ודיוני יום המינוי ביבנה.
+          </p>
+          <div class="meta">
+            <span>4 פרקים · 22 משניות · 46 עמודי A4</span>
+            <span class="open-cta">פתיחת הספר ←</span>
+          </div>
+        </a>
+
+        <a class="card" href="./tevul-yom/" style="--accent: #a85a17">
+          <div class="card-top">
+            <span class="mono">טי</span>
+            <div class="card-badges">
+              <span class="seder">סדר טהרות</span>
+            </div>
+          </div>
+          <h2>מסכת טבול יום</h2>
+          <p class="desc">
+            חיבורי מאכלים, מקפה וביצה, שמן שצף על יין, קליפות שום ובצל, ותרומה מול חולין ומעשר.
+          </p>
+          <div class="meta">
+            <span>4 פרקים · 26 משניות · 49 עמודי A4</span>
+            <span class="open-cta">פתיחת הספר ←</span>
+          </div>
+        </a>
+
+        <a class="card" href="./makhshirin/" style="--accent: #224f84">
+          <div class="card-top">
+            <span class="mono">מכ</span>
+            <div class="card-badges">
+              <span class="seder">סדר טהרות</span>
+            </div>
+          </div>
+          <h2>מסכת מכשירין</h2>
+          <p class="desc">
+            דיני ״וכי יותן מים על זרע״, גשם וטל, מרזבים, זרם מים ושבעת המשקים המכשירים (י״ד ש״ח ד״ם).
+          </p>
+          <div class="meta">
+            <span>6 פרקים · 54 משניות · 96 עמודי A4</span>
+            <span class="open-cta">פתיחת הספר ←</span>
+          </div>
+        </a>
+      </section>
+
+      <footer>
+        סה״כ 5 מסכתות · 21 פרקים · 169 משניות · 288 עמודי A4 · 77 לוחות מאוירים מאומתים 1:1 לנוסח הרשמי
+      </footer>
+    </div>
+  </body>
+</html>
