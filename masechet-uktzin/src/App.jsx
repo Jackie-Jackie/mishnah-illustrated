@@ -3,6 +3,8 @@ import { Toolbar } from './components/Toolbar';
 import { TractateDrawer } from './components/TractateDrawer';
 import { IntroPage } from './components/IntroPage';
 import { MishnahBookPages } from './components/MishnahBookPages';
+import { VisualCompanionPage } from './components/VisualCompanionPage';
+import { BartenuraPeekDrawer } from './components/BartenuraPeekDrawer';
 import { PageNotesDrawer, PageNotesProvider } from './components/PageNotes';
 import { CHAPTER_1_INTRO, CHAPTER_1_MISHNAYOT } from './data/chapter1';
 import { CHAPTER_2_MISHNAYOT } from './data/chapter2';
@@ -13,8 +15,8 @@ export default function App() {
   const [activeChapter, setActiveChapter] = useState('all');
   const [showNikud, setShowNikud] = useState(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [peekMishnah, setPeekMishnah] = useState(null);
 
-  // Assign continuous book-wide Hebrew folio numbers across the entire tractate
   const { allBlocks, totalTractatePages } = useMemo(() => {
     const tagged = [
       ...CHAPTER_1_MISHNAYOT.map((m) => ({ chapter: 1, mishnah: m })),
@@ -22,11 +24,16 @@ export default function App() {
       ...CHAPTER_3_MISHNAYOT.map((m) => ({ chapter: 3, mishnah: m })),
     ];
 
-    let folioNum = 2; // Folio 1 (א׳) is Kehati Introduction
+    let folioNum = 2;
     const blocks = tagged.map(({ chapter, mishnah }) => {
-      const count = mishnah.singlePage
-        ? 1
-        : 1 + (mishnah.bartenuraPages ? mishnah.bartenuraPages.length : 1);
+      let count;
+      if (mishnah.companionMode) {
+        count = mishnah.sheets ? mishnah.sheets.length : 1;
+      } else {
+        count = mishnah.singlePage
+          ? 1
+          : 1 + (mishnah.bartenuraPages ? mishnah.bartenuraPages.length : 1);
+      }
       const folios = [];
       for (let i = 0; i < count; i++) {
         folios.push(toHebrewFolio(folioNum++));
@@ -98,20 +105,36 @@ export default function App() {
           <IntroPage intro={CHAPTER_1_INTRO} folio={toHebrewFolio(1)} showNikud={showNikud} />
         )}
 
-        {visibleBlocks.map(({ mishnah, folios }) => (
-          <MishnahBookPages
-            key={mishnah.id}
-            mishnah={mishnah}
-            showNikud={showNikud}
-            folios={folios}
-          />
-        ))}
+        {visibleBlocks.map(({ mishnah, folios }) =>
+          mishnah.companionMode ? (
+            <VisualCompanionPage
+              key={mishnah.id}
+              mishnah={mishnah}
+              showNikud={showNikud}
+              folios={folios}
+              onOpenBartenura={setPeekMishnah}
+            />
+          ) : (
+            <MishnahBookPages
+              key={mishnah.id}
+              mishnah={mishnah}
+              showNikud={showNikud}
+              folios={folios}
+            />
+          )
+        )}
       </main>
 
       <TractateDrawer
         isOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         onJumpTo={handleJumpTo}
+      />
+
+      <BartenuraPeekDrawer
+        mishnah={peekMishnah}
+        showNikud={showNikud}
+        onClose={() => setPeekMishnah(null)}
       />
 
       <PageNotesDrawer />

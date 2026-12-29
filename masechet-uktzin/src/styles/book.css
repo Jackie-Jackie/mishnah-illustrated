@@ -1651,8 +1651,16 @@ button {
   .margin-note-grid,
   .row-figure-legend,
   .ht-bridge-grid--two,
-  .ht-bridge-grid--three {
+  .ht-bridge-grid--three,
+  .vc-intro-grid,
+  .vc-plates-grid--two {
     grid-template-columns: 1fr;
+  }
+
+  .vc-mishnah-panel {
+    font-size: 1.32rem;
+    line-height: 1.78;
+    padding: 0.65rem 0.85rem;
   }
 
   .ht-timeline,
@@ -1689,10 +1697,399 @@ button {
     line-height: 1.56;
   }
 
+  .book-running-head {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+  }
+
+  .running-ornament {
+    display: none;
+  }
+
+  .running-loc-wrap {
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
   .book-running-foot {
     font-size: 0.78rem;
     gap: 0.5rem;
   }
+}
+
+/* ==================== Visual Companion ("דפי עזר מאוירים") ==================== */
+.vc-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.vc-intro-card {
+  background: #fffdf8;
+  border: 1px solid #e6dac2;
+  border-right: 3.5px solid var(--ic-c, var(--gold));
+  border-radius: 6px;
+  padding: 0.44rem 0.65rem;
+}
+
+.vc-intro-card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ic-c, var(--gold));
+  margin-bottom: 0.1rem;
+}
+
+.vc-intro-card-text {
+  margin: 0;
+  font-family: var(--font-torah);
+  font-size: 0.87rem;
+  line-height: 1.46;
+  color: #362c21;
+}
+
+.vc-mishnah-panel {
+  background: linear-gradient(to left, #f8f1e0, #fbf6ea);
+  border-top: 1px solid var(--gold-soft);
+  border-bottom: 1px solid var(--gold-soft);
+  border-right: 3.5px solid #b88c34;
+  border-radius: 3px;
+  padding: 0.54rem 0.96rem;
+  font-family: var(--font-display);
+  font-size: 1.44rem;
+  line-height: 1.7;
+  color: #221910;
+  text-align: justify;
+  margin-bottom: 0.44rem;
+}
+
+.vc-mishnah-panel--compact {
+  padding: 0.42rem 0.86rem;
+  font-size: 1.24rem;
+  line-height: 1.54;
+  margin-bottom: 0.36rem;
+}
+
+.vc-hl {
+  background: var(--hl-bg);
+  border-bottom: 2px solid var(--hl-color);
+  padding: 0.04rem 0.28rem 0.08rem;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.vc-hl-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--hl-color);
+  color: #fdfaf2;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  vertical-align: 0.14em;
+  margin-left: 0.24rem;
+  line-height: 1;
+}
+
+.vc-lead-note {
+  margin: 0 0 0.48rem;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.vc-plates-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.42rem;
+  margin-bottom: 0.38rem;
+}
+
+.vc-plates-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.vc-plate-card {
+  background: var(--paper-bg);
+  border: 1px solid #e5d8be;
+  border-radius: 8px;
+  padding: 0.3rem 0.5rem 0.28rem;
+}
+
+.vc-plate-card--commentator {
+  background: #fcf8ec;
+  border-color: #d8c298;
+}
+
+.vc-plate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.18rem;
+  flex-wrap: wrap;
+}
+
+.vc-plate-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 0.06rem 0.52rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.vc-plate-badge--mishnah {
+  background: var(--cat-ochel-bg);
+  color: var(--cat-ochel);
+  border: 1px solid var(--cat-ochel-border);
+}
+
+.vc-plate-badge--commentator {
+  background: #f5ead2;
+  color: #785314;
+  border: 1px solid #d9be85;
+}
+
+.vc-plate-subtitle {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.vc-plate-stage {
+  position: relative;
+  width: 100%;
+  max-width: 116mm;
+  margin: 0 auto;
+  aspect-ratio: 4 / 3;
+}
+
+.vc-plate-stage--md {
+  max-width: 100mm;
+}
+
+.vc-plate-stage--sm {
+  max-width: 86mm;
+}
+
+.vc-plates-grid--two .vc-plate-stage {
+  max-width: 100%;
+}
+
+.vc-plate-caption {
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: #6e5a3b;
+  margin-top: 0.18rem;
+  line-height: 1.35;
+}
+
+.vc-helpers-section {
+  margin-bottom: 0.3rem;
+}
+
+.vc-helpers-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: #7a5818;
+  margin: 0 0 0.24rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vc-helpers-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.vc-helper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.26rem;
+}
+
+.vc-helper-list--dense {
+  gap: 0.18rem;
+}
+
+.vc-helper-card {
+  background: #fefcf6;
+  border: 1px solid #e6dac2;
+  border-right: 3.5px solid var(--hc-color);
+  border-radius: 6px;
+  padding: 0.26rem 0.54rem;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 0.44rem;
+  align-items: start;
+}
+
+.vc-helper-list--dense .vc-helper-card {
+  padding: 0.2rem 0.48rem;
+}
+
+.vc-helper-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--hc-color);
+  color: #fdfaf2;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-top: 0.1rem;
+}
+
+.vc-helper-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.04rem;
+}
+
+.vc-helper-quote {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--hc-color);
+  line-height: 1.2;
+}
+
+.vc-helper-list--dense .vc-helper-quote {
+  font-size: 1rem;
+}
+
+.vc-helper-sources {
+  font-family: var(--font-ui);
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #8a7556;
+}
+
+.vc-helper-text {
+  margin: 0;
+  font-family: var(--font-torah);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #342a20;
+  text-align: justify;
+}
+
+.vc-helper-list--dense .vc-helper-text {
+  font-size: 0.815rem;
+  line-height: 1.33;
+}
+
+.vc-dispute-box {
+  background: #f8f2e4;
+  border: 1px dashed #d4bf98;
+  border-radius: 6px;
+  padding: 0.36rem 0.65rem;
+  margin-bottom: 0.42rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.vc-dispute-p {
+  margin: 0;
+  font-family: var(--font-torah);
+  font-size: 0.85rem;
+  line-height: 1.44;
+  color: #4c3e2f;
+}
+
+.vc-dispute-p strong {
+  color: #7a5818;
+}
+
+/* Quiet Bartenura Peek Button & Drawer */
+.bartenura-peek-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.1rem 0.44rem;
+  border-radius: 999px;
+  border: 1px solid #d7c9ab;
+  background: rgba(255, 252, 244, 0.9);
+  color: #5e4b2b;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.bartenura-peek-btn:hover {
+  background: #f4ead4;
+  border-color: var(--gold-rule);
+  color: var(--ink);
+}
+
+.peek-external-strip {
+  margin-bottom: 0.85rem;
+}
+
+.peek-sefaria-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: #f6eedb;
+  border: 1px solid #dbc492;
+  color: #6b4c14;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.peek-sefaria-link:hover {
+  background: #efe2c4;
+}
+
+.peek-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.peek-entry-p {
+  margin: 0;
+  font-family: var(--font-torah);
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: #2c2319;
+  text-align: justify;
+}
+
+.peek-colophon {
+  margin-top: 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  text-align: center;
 }
 
 /* ==================== Quiet Print-Hidden Page Notes & Sync Drawer ==================== */
@@ -2048,7 +2445,9 @@ button {
   .desk-toolbar,
   .drawer-backdrop,
   .page-note-trigger,
-  .notes-drawer-backdrop {
+  .notes-drawer-backdrop,
+  .bartenura-peek-btn,
+  .bartenura-peek-backdrop {
     display: none !important;
   }
 
